@@ -6,12 +6,12 @@
 
 class Solution(object):
     def hasCycle(self, head):
-        slow=head
-        fast=head
-        while fast!=None and fast.next!=None:
-            slow=slow.next
-            fast=fast.next.next
-            if fast==slow:
+        hs=set()
+        t=head
+        while t:
+            if t in hs:
                 return True
+            hs.add(t)
+            t=t.next
         return False
         
