@@ -1,28 +1,31 @@
-# Definition for singly-linked list.
-# class ListNode(object):
-#     def __init__(self, val=0, next=None):
-#         self.val = val
-#         self.next = next
 class Solution(object):
     def rotateRight(self, head, k):
-        if not head or not head.next:
+        # 1. Handle empty or single-node lists
+        if not head or not head.next or k == 0:
             return head
         
-        a = head
-        c = 0
-        while a:
-            c += 1
-            a = a.next
-        b = k % c
+        # 2. Find the length and reach the current tail
+        length = 1
+        tail = head
+        while tail.next:
+            tail = tail.next
+            length += 1
         
-        for i in range(b):
-            prev = None
-            t = head
-            while t.next != None:
-                prev = t
-                t = t.next
-            prev.next = None
-            t.next = head
-            head = t
+        # 3. Reduce k using modulo; if 0, no rotation needed
+        k = k % length
+        if k == 0:
+            return head
+        
+        # 4. Make it a circle, then find the new tail (length - k steps)
+        tail.next = head
+        steps_to_new_tail = length - k
+        new_tail = tail
+        
+        for _ in range(steps_to_new_tail):
+            new_tail = new_tail.next
             
-        return head
+        # 5. Set the new head and break the circle
+        new_head = new_tail.next
+        new_tail.next = None
+        
+        return new_head
