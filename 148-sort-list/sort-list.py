@@ -2,8 +2,6 @@ class Solution(object):
     def sortList(self, head):
         if not head or not head.next:
             return head
-
-        # 1. Find the middle and split the list into two halves
         slow, fast = head, head.next
         while fast and fast.next:
             slow = slow.next
@@ -12,11 +10,9 @@ class Solution(object):
         mid = slow.next
         slow.next = None
 
-        # 2. Recursively sort both halves
         left = self.sortList(head)
         right = self.sortList(mid)
 
-        # 3. Merge the two sorted halves
         return self.merge(left, right)
 
     def merge(self, l1, l2):
