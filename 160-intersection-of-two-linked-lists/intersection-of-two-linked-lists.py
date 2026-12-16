@@ -6,16 +6,16 @@
 
 class Solution(object):
     def getIntersectionNode(self, headA, headB):
-        temp1 = headA
-        temp2 = headB
-
-        while temp1 != temp2:
-            if temp1 is None:
-                temp1 = headB
+        a=headA
+        b=headB
+        while a != b:
+            if a:
+                a=a.next
             else:
-                temp1 = temp1.next
-            if temp2 is None:
-                temp2 = headA
+                a=headB
+            if b:
+                b=b.next
             else:
-                temp2 = temp2.next
-        return temp1
+                b=headA
+        return a
+        
