@@ -6,15 +6,18 @@
 #         self.right = right
 class Solution(object):
     def kthSmallest(self, root, k):
-        op = []
+       st=[]
+       cur=root
+       while cur or st:
+        while cur:
+            st.append(cur)
+            cur=cur.left
         
-        def traverse(node):
-            if node is None:
-                return
-            op.append(node.val)
-            traverse(node.left)
-            traverse(node.right)
-            
-        traverse(root)
-        op.sort()
-        return op[k - 1]
+        cur=st.pop()
+        k-=1
+        if k==0:
+            return cur.val
+        if cur.right:
+            cur=cur.right
+        else:
+            cur=None
