@@ -10,11 +10,13 @@ class Solution(object):
         if root is None:
             return
 
-        if root.left or root.right:
-            temp=root.left
-            root.left=root.right
-            root.right=temp
+        #if root.left or root.right:
+         #   temp=root.left
+          #  root.left=root.right
+           # root.right=temp
 
+        root.left,root.right=root.right,root.left
+        
         left=self.invertTree(root.left)
         right=self.invertTree(root.right)
         return root
