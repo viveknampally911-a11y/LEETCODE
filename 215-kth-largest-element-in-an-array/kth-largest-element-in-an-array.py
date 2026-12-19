@@ -1,4 +1,6 @@
 class Solution(object):
     def findKthLargest(self, nums, k):
-        num=sorted(nums)
-        return num[-k]
+        heapq.heapify(nums)
+        while len(nums)>k:
+            heapq.heappop(nums)
+        return nums[0]
